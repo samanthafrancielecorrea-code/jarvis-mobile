@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS | Personal AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050b14;
+  color: #dff6ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main {
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  text-align: center;
+}
+h1 {
+  color: #61d8ff;
+  letter-spacing: 8px;
+  font-size: 32px;
+}
+.status {
+  color: #7babc0;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+.core {
+  width: 190px;
+  height: 190px;
+  border: 2px solid #36baff;
+  border-radius: 50%;
+  margin: 55px auto 35px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 35px #0879b955,
+              inset 0 0 30px #0879b955;
+  animation: pulse 3s infinite ease-in-out;
+}
+.core span {
+  font-size: 65px;
+  color: #73ddff;
+}
+button {
+  background: #0b263a;
+  border: 1px solid #35baff;
+  color: #dff6ff;
+  padding: 16px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+}
+@keyframes pulse {
+  50% { box-shadow: 0 0 60px #0879b9aa,
+                       inset 0 0 45px #0879b955; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>J.A.R.V.I.S.</h1>
+  <p class="status">PERSONAL INTELLIGENCE SYSTEM</p>
+  <div class="core"><span>◉</span></div>
+  <p>SISTEMA INICIALIZADO</p>
+  <p class="status">AGUARDANDO COMANDO</p>
+  <br>
+  <button onclick="alert('JARVIS inicializado.')">
+    INICIALIZAR SISTEMA
+  </button>
+</main>
+</body>
+</html>
