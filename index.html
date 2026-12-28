@@ -2,77 +2,294 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS | Personal AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b14">
+<title>J.A.R.V.I.S.</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  min-height: 100vh;
   background: #050b14;
-  color: #dff6ff;
+  color: #d9f5ff;
   font-family: Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 100vh;
 }
-main {
-  width: 100%;
-  max-width: 480px;
-  padding: 28px;
+
+header {
   text-align: center;
+  padding: 25px 15px;
+  border-bottom: 1px solid #16425b;
 }
+
 h1 {
-  color: #61d8ff;
-  letter-spacing: 8px;
-  font-size: 32px;
+  color: #58d8ff;
+  letter-spacing: 7px;
+  margin: 0;
 }
-.status {
-  color: #7babc0;
-  font-size: 12px;
+
+.subtitle {
+  color: #668fa5;
+  font-size: 10px;
   letter-spacing: 3px;
+  margin-top: 10px;
 }
+
+main {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+.clock {
+  text-align: center;
+  color: #58d8ff;
+  font-size: 28px;
+  margin-top: 15px;
+}
+
+.date {
+  text-align: center;
+  color: #789bad;
+  font-size: 12px;
+}
+
 .core {
   width: 190px;
   height: 190px;
-  border: 2px solid #36baff;
+  margin: 35px auto;
+  border: 2px solid #35baff;
   border-radius: 50%;
-  margin: 55px auto 35px;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 35px #0879b955,
-              inset 0 0 30px #0879b955;
-  animation: pulse 3s infinite ease-in-out;
+  box-shadow: 0 0 35px #168bc966,
+  inset 0 0 35px #168bc944;
+  animation: pulse 3s infinite;
 }
+
 .core span {
   font-size: 65px;
-  color: #73ddff;
+  color: #75ddff;
 }
-button {
-  background: #0b263a;
-  border: 1px solid #35baff;
-  color: #dff6ff;
-  padding: 16px 30px;
-  border-radius: 30px;
-  font-size: 16px;
-}
+
 @keyframes pulse {
-  50% { box-shadow: 0 0 60px #0879b9aa,
-                       inset 0 0 45px #0879b955; }
+  50% {
+    box-shadow: 0 0 65px #168bc9aa,
+    inset 0 0 50px #168bc966;
+  }
+}
+
+.status {
+  text-align: center;
+  color: #58d8ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  border: 1px solid #16425b;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+  background: #091827;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #23617c;
+  background: #06111d;
+  color: white;
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+button {
+  background: #10334b;
+  border: 1px solid #39bfff;
+  color: #dff8ff;
+  padding: 13px;
+  border-radius: 8px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+button:active {
+  background: #1b5575;
+}
+
+.actions {
+  text-align: center;
+}
+
+#response {
+  min-height: 45px;
+  color: #a8d8ed;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #456779;
+  font-size: 10px;
 }
 </style>
 </head>
+
 <body>
-<main>
+
+<header>
   <h1>J.A.R.V.I.S.</h1>
-  <p class="status">PERSONAL INTELLIGENCE SYSTEM</p>
-  <div class="core"><span>◉</span></div>
-  <p>SISTEMA INICIALIZADO</p>
-  <p class="status">AGUARDANDO COMANDO</p>
-  <br>
-  <button onclick="alert('JARVIS inicializado.')">
-    INICIALIZAR SISTEMA
-  </button>
+  <div class="subtitle">PERSONAL INTELLIGENCE SYSTEM</div>
+</header>
+
+<main>
+
+<div class="clock" id="clock">00:00:00</div>
+<div class="date" id="date"></div>
+
+<div class="core">
+  <span>◉</span>
+</div>
+
+<div class="status" id="status">
+SYSTEM ONLINE
+</div>
+
+<div class="panel">
+  <strong> CENTRAL COMMAND </strong>
+
+  <input
+    id="command"
+    type="text"
+    placeholder="Digite seu comando..."
+  >
+
+  <div class="actions">
+    <button onclick="sendCommand()">Enviar</button>
+    <button onclick="listen()">Falar</button>
+  </div>
+
+  <div id="response">
+    Aguardando comando...
+  </div>
+</div>
+
+<div class="panel">
+  <strong>SYSTEM INFORMATION</strong>
+  <p>Interface: ONLINE</p>
+  <p>Voice module: READY</p>
+  <p>Core: ACTIVE</p>
+</div>
+
 </main>
+
+<footer>
+J.A.R.V.I.S. — PERSONAL SYSTEM
+</footer>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("pt-BR");
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("pt-BR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "pt-BR";
+  voice.rate = 1;
+
+  speechSynthesis.speak(voice);
+}
+
+function sendCommand() {
+  const input = document.getElementById("command");
+  const response = document.getElementById("response");
+
+  const command = input.value.trim().toLowerCase();
+
+  if (!command) return;
+
+  let answer = "Comando recebido. Meu módulo de inteligência ainda precisa ser conectado.";
+
+  if (command.includes("olá") || command.includes("oi")) {
+    answer = "Olá! JARVIS online. Como posso ajudar?";
+  }
+
+  if (command.includes("horas")) {
+    answer = "Agora são " + new Date().toLocaleTimeString("pt-BR");
+  }
+
+  if (command.includes("data")) {
+    answer = "Hoje é " + new Date().toLocaleDateString("pt-BR");
+  }
+
+  if (command.includes("quem é você")) {
+    answer = "Sou JARVIS, seu assistente pessoal em desenvolvimento.";
+  }
+
+  response.textContent = answer;
+  speak(answer);
+}
+
+function listen() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    document.getElementById("response").textContent =
+      "Reconhecimento de voz indisponível neste navegador.";
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = "pt-BR";
+
+  document.getElementById("status").textContent =
+    "OUVINDO...";
+
+  recognition.onresult = function(event) {
+    document.getElementById("command").value =
+      event.results[0][0].transcript;
+
+    sendCommand();
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("status").textContent =
+      "VOICE MODULE READY";
+  };
+
+  recognition.onend = function() {
+    document.getElementById("status").textContent =
+      "SYSTEM ONLINE";
+  };
+
+  recognition.start();
+}
+</script>
+
 </body>
 </html>
