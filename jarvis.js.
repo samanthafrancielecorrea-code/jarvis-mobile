@@ -1,0 +1,33 @@
+const JARVIS = {
+  name: "JARVIS",
+  version: "1.0",
+
+  online: true,
+
+  respond(command) {
+    const text = command.toLowerCase();
+
+    if (text.includes("olá") || text.includes("oi")) {
+      return "Olá! Estou online. Como posso ajudar?";
+    }
+
+    if (text.includes("horas")) {
+      return "Agora são " +
+        new Date().toLocaleTimeString("pt-BR");
+    }
+
+    if (text.includes("data")) {
+      return "Hoje é " +
+        new Date().toLocaleDateString("pt-BR");
+    }
+
+    if (text.includes("quem é você")) {
+      return "Sou JARVIS, seu assistente pessoal.";
+    }
+
+    return "Entendi seu comando: " + command +
+      ". Minha inteligência avançada ainda será conectada.";
+  }
+};
+
+window.JARVIS = JARVIS;
